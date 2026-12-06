@@ -2,7 +2,7 @@
 
 Crew-facing RF mark board — nickname **Orca**. After frequency coordination is done (e.g. Shure Wireless Workbench), share one link so the floor can group channels and mark what’s deployed by room.
 
-**Live:** https://rforca.com · https://rforca.braddcorp.com · Worker: https://rf-orca.badbradda1.workers.dev
+**Live:** https://rforca.com (also https://rforca.braddcorp.com)
 
 **Stack:** Astro (SSR) on Cloudflare Workers + React islands for the interactive mark board (no Next.js / OpenNext).
 
@@ -101,7 +101,7 @@ Routes: `rforca.com/*`, `www.rforca.com/*`. Secrets stay on the Worker (`TURSO_*
 ## Env
 
 ```bash
-TURSO_DATABASE_URL=libsql://rf-orca-….turso.io
+TURSO_DATABASE_URL=libsql://your-db-name-your-org.aws-us-east-1.turso.io
 TURSO_AUTH_TOKEN=…
 PUBLIC_SITE_URL=https://rforca.com          # NEXT_PUBLIC_SITE_URL still accepted
 ABLY_API_KEY=…   # Ably app “RF Orca” server key (token auth via /api/ably-auth)
