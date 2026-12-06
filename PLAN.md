@@ -1,3 +1,5 @@
+<!-- Status: this plan is historical. RF Orca shipped as Astro on Cloudflare Workers. Do not follow older stack notes that name another host. -->
+
 # RF-Orca — Product & Build Plan
 
 Shareable RF mark board for live crews. Import a Shure Wireless Workbench export (or enter channels by hand), lock which channels are allowed, and track which frequencies are actually deployed (and in which room).
@@ -168,12 +170,12 @@ Greenfield repo (`RF-Orca`). Suggested stack for a shareable multi-crew tool:
 
 | Layer | Choice | Why |
 |-------|--------|-----|
-| App | Next.js (App Router) + TypeScript | Fast UI, API routes, easy Vercel deploy |
+| App | Astro (SSR) on Cloudflare Workers + TypeScript | Fast UI, API routes, Workers deploy |
 | **DB** | **Required — provider TBD** | Persist shows, imported channels, allowed/blocked, deploy + room state so crews share one live board |
 | Realtime | Optional later (poll / SSE / Ably) | Start with refresh / short poll; add live updates if crews collide |
 | **Access** | **Show link + per-show admin password** | No user accounts; home has New Show only; mark view is open on the link; password unlocks edits |
 | CSV parse | Papa Parse (or similar) in browser + server validation | Preview before save |
-| Deploy | Vercel | Matches crew “open a URL” workflow |
+| Deploy | Cloudflare Workers | Matches crew “open a URL” workflow |
 
 ### Decided: shows live in a database
 
@@ -286,8 +288,8 @@ RF-Orca sits **after** Workbench: plan → share → deploy tracking.
 ## 12. Immediate next step after plan approval
 
 1. Drop 1–2 anonymized WWB CSV samples into the repo (e.g. `fixtures/wwb/`)
-2. Scaffold Next.js with DB-backed shows: New Show + admin password + mark-view URL
+2. Scaffold the Cloudflare Worker app with DB-backed shows: New Show + admin password + mark-view URL
 3. Implement Phase 1 import → Phase 2 deploy board
 
-**Demo status:** A working Next.js demo is in this repo. Without `DATABASE_URL` it uses in-memory storage (OK for local demo; add Neon/Postgres for durable multi-device on Vercel). Sample CSV at `fixtures/wwb/sample-inventory.csv`.
+**Demo status:** A working demo is in this repo (Astro on Cloudflare Workers). Without a database URL it uses in-memory storage (OK for local demo; add a hosted libSQL database for durable multi-device). Sample CSV at `fixtures/wwb/sample-inventory.csv`.
 

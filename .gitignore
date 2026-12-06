@@ -33,8 +33,6 @@ yarn-error.log*
 .env*
 !.env.example
 
-# vercel
-.vercel
 
 # cloudflare
 .wrangler/
@@ -42,6 +40,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-.env.vercel.production
 .env.production
 .env.local

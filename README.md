@@ -2,7 +2,7 @@
 
 Crew-facing RF mark board — nickname **Orca**. After frequency coordination is done (e.g. Shure Wireless Workbench), share one link so the floor can group channels and mark what’s deployed by room.
 
-**Live:** https://rforca.com · https://rforca.braddcorp.com · Worker: https://rforca.com
+**Live:** https://rforca.com (also https://rforca.braddcorp.com)
 
 **Stack:** Astro (SSR) on Cloudflare Workers + React islands for the interactive mark board (no Next.js / OpenNext).
 
